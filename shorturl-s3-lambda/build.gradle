@@ -42,3 +42,7 @@ micronaut {
 tasks.dockerBuild.enabled = false
 tasks.dockerPush.enabled = false
 tasks.dockerPushNative.enabled = false
+test {
+    // The AWS SDK needs a region to create its S3 client, even though the tests use local storage
+    systemProperty 'aws.region', 'us-east-1'
+}
