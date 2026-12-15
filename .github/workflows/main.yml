@@ -4,7 +4,7 @@ on:
   push:
     branches: [ "main" ]
     paths-ignore:
-      - .github/workflows/dockerFromTags.yml
+      - .github/workflows/release.yml
       - .github/workflows/pull_requests.yml
       - '**/README.md'
       - CONTRIBUTING.md
@@ -50,11 +50,7 @@ jobs:
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@94baf225fe0a508e581a564467443d0e2379123b
     - name: Build with Gradle
-      run: |
-        PROJECT_VERSION="$(grep projectVersion gradle.properties | awk -F '=' '{print $2}')"
-        ./gradlew build dockerPush -P epsilonVersion=2.8.0 -P "dockerTags=latest,epsilon2.8,${PROJECT_VERSION},${PROJECT_VERSION}-epsilon2.8"
-        ./gradlew clean build dockerPush -P epsilonVersion=2.6.0 -P "dockerTags=epsilon2.6,${PROJECT_VERSION},${PROJECT_VERSION}-epsilon2.6"
-        ./gradlew clean build dockerPush -P epsilonVersion=2.5.0 -P "dockerTags=epsilon2.5,${PROJECT_VERSION}-epsilon2.5"
+      run: ./gradlew build dockerPush -P dockerTags=latest
     - name: Upload test artifacts
       uses: actions/upload-artifact@v4
       if: '!cancelled()'

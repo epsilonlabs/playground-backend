@@ -57,8 +57,15 @@ If you would like to build the Docker images as well, run:
 ## Managing releases
 
 The version number for the entire project is in the `gradle.properties` file, as the `projectVersion`.
-If at some point we want to produce a stable release, the process would be as follows:
+The Epsilon version used by the project (and by its Docker images) is the `epsilonVersion` in the same file.
 
-1. Create a tag with the commit that will be the source for this release.
-1. Bump the `projectVersion` to the next version, so interim images for the next release will start to be produced.
-1. Update the [`dockerFromTags` workflow](.github/workflows/dockerFromTags.yml) so it will periodically rebuild the images of the release. Specifically, new entries will need to be added to the `include` list of its matrix strategy.
+Every push to `main` publishes Docker images tagged `latest`.
+To produce a stable release, the process is as follows:
+
+1. Make sure `projectVersion` in `gradle.properties` is the version you want to release (e.g. `0.3`).
+1. Tag the release commit with that version and push the tag (e.g. `git tag 0.3 && git push origin 0.3`).
+   The [`release` workflow](.github/workflows/release.yml) will build and push Docker images tagged with that version.
+   It fails if the tag does not match `projectVersion`.
+1. Bump `projectVersion` on `main` to the next version.
+
+The images of an existing release can be rebuilt (e.g. to pick up base image updates) by running the `release` workflow manually from the Actions tab, giving it the release tag.

@@ -1,9 +1,9 @@
 package org.eclipse.epsilon.labs.playground.fn.run;
 
-import static org.junit.Assert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -12,7 +12,6 @@ import java.nio.charset.StandardCharsets;
 import org.eclipse.epsilon.labs.playground.fn.PlaygroundTest;
 import org.eclipse.epsilon.labs.playground.fn.run.EpsilonExecutionResponse.GeneratedFile;
 import org.junit.jupiter.api.Test;
-import org.junit.matchers.JUnitMatchers;
 
 import com.google.common.io.CharStreams;
 
@@ -105,8 +104,8 @@ public class RunEpsilonTest extends PlaygroundTest {
 
         var response = client.execute(req);
         assertNull(response.getError());
-        assertThat(response.getTargetModelDiagram(), JUnitMatchers.containsString("A"));
-        assertThat(response.getTargetModelDiagram(), JUnitMatchers.containsString("B"));
+        assertTrue(response.getTargetModelDiagram().contains("A"), response.getTargetModelDiagram());
+        assertTrue(response.getTargetModelDiagram().contains("B"), response.getTargetModelDiagram());
     }
 
     @Test
@@ -119,7 +118,7 @@ public class RunEpsilonTest extends PlaygroundTest {
         req.setLanguage("eol");
         req.setProgram("x.println();");
         var response = client.execute(req);
-        assertThat(response.getError(), JUnitMatchers.containsString("program.eol"));
+        assertTrue(response.getError().contains("program.eol"), response.getError());
     }
     
 }
